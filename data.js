@@ -1,6 +1,7 @@
 /* Data behind the connections. Content text lives in index.html; this file holds the graph. */
 export const WAYPOINTS = { base: 1650, mid: 3753, top: 4310 };   // Gangtok, Tsomgo (Changu) Lake, Nathu La
 export const NAMES = {
+ "dasidm": "DasIDM",
  "wreckbox": "WreckBox for Windows",
  "dasvis": "DasVis",
  "pm": "Project Manager",
@@ -40,6 +41,7 @@ export const ROLES = {
    "wreckbox",
    "pm",
    "dasvis",
+   "dasidm",
    "unigen",
    "netrisk",
    "ciba",
@@ -79,6 +81,7 @@ export const ROLES = {
   ],
   "projects": [
    "pm",
+   "dasidm",
    "unigen",
    "wreckbox",
    "dasvis",
@@ -123,6 +126,7 @@ export const ROLES = {
   "projects": [
    "wreckbox",
    "dasvis",
+   "dasidm",
    "unigen",
    "pm",
    "netrisk",
@@ -166,6 +170,7 @@ export const ROLES = {
    "ciba",
    "focus",
    "khaata",
+   "dasidm",
    "unigen",
    "wreckbox",
    "dasvis",
@@ -208,6 +213,7 @@ export const ROLES = {
    "netrisk",
    "dasvis",
    "wreckbox",
+   "dasidm",
    "unigen",
    "pm",
    "focus",
@@ -233,9 +239,9 @@ export const ROLES = {
  }
 };
 // from, to, why, quiet (quiet links show on hover/focus and in 'Related', not as a standing cable)
-export const LINKS = [["wreckbox", "dasvis", "DasVis was spun out of WreckBox's visualizer.", false], ["ciba", "focus", "Focus reuses Ciba's design tokens and motion.", false], ["pm", "rel:pm-0.2.1", "The Tauri desktop app shares the web UI. Release desktop-v0.2.1.", false], ["unigen", "netrisk", "Both work on devices and networks: Wi-Fi and Bluetooth adapters, and the devices on a home network.", false], ["netrisk", "smartthings", "Same ground: devices on a home network.", false], ["pheme", "netrisk", "Applied ML again: CNN image search at Pheme, an anomaly model here.", false], ["zentrax", "numbers", "The test counts behind the QA work.", false], ["technotask", "pm", "Technotask's PHP/CodeIgniter work is the stack of Project Manager v1.", true], ["zentrax", "wreckbox", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "dasvis", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "pm", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "focus", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "ciba", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "khaata", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "unigen", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "netrisk", "Testing habits from the QA job: this project ships with automated tests.", true]];
+export const LINKS = [["pm", "dasidm", "Both Windows apps use Tauri to connect the desktop interface to Rust.", true], ["wreckbox", "dasvis", "DasVis was spun out of WreckBox's visualizer.", false], ["ciba", "focus", "Focus reuses Ciba's design tokens and motion.", false], ["pm", "rel:pm-0.2.1", "The Tauri desktop app shares the web UI. Release desktop-v0.2.1.", false], ["unigen", "netrisk", "Both work on devices and networks: Wi-Fi and Bluetooth adapters, and the devices on a home network.", false], ["netrisk", "smartthings", "Same ground: devices on a home network.", false], ["pheme", "netrisk", "Applied ML again: CNN image search at Pheme, an anomaly model here.", false], ["zentrax", "numbers", "The test counts behind the QA work.", false], ["technotask", "pm", "Technotask's PHP/CodeIgniter work is the stack of Project Manager v1.", true], ["zentrax", "wreckbox", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "dasvis", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "pm", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "focus", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "ciba", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "khaata", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "unigen", "Testing habits from the QA job: this project ships with automated tests.", true], ["zentrax", "netrisk", "Testing habits from the QA job: this project ships with automated tests.", true]];
 // id, label, group, used by
-export const SKILLS = [["playwright", "Playwright", "testing", ["pm", "unigen", "ciba"]], ["pytest", "pytest", "testing", ["unigen", "focus", "netrisk"]], ["phpunit", "PHPUnit", "testing", ["pm"]], ["vitest", "Vitest", "testing", ["ciba"]], ["ctest", "CTest", "testing", ["wreckbox", "dasvis"]], ["manual", "Manual & exploratory testing", "testing", ["zentrax", "unigen"]], ["jira", "JIRA bug reports", "testing", ["zentrax"]], ["android", "Android testing (ADB)", "testing", ["zentrax"]], ["regression", "Regression & smoke testing", "testing", ["zentrax", "wreckbox", "pm"]], ["cpp", "C++20", "systems", ["wreckbox", "dasvis"]], ["win32", "Win32 · Direct2D", "systems", ["wreckbox"]], ["d3d", "Direct3D 11 · HLSL", "systems", ["dasvis"]], ["audio", "WASAPI · low-latency audio", "systems", ["wreckbox"]], ["dsp", "FFT · DSP · beat tracking", "systems", ["wreckbox", "dasvis"]], ["windev", "SetupAPI · WLAN · WinRT", "systems", ["unigen"]], ["cmake", "CMake · vcpkg", "systems", ["wreckbox", "dasvis"]], ["js", "JavaScript · TypeScript", "web", ["pm", "ciba", "technotask"]], ["react", "Next.js · React", "web", ["ciba"]], ["php", "PHP · CodeIgniter", "web", ["technotask", "pm"]], ["python", "Python", "web", ["unigen", "focus", "khaata", "netrisk", "pheme"]], ["fastapi", "FastAPI · Flask", "web", ["focus", "khaata"]], ["postgres", "PostgreSQL · Supabase", "web", ["pm", "ciba"]], ["sqlite", "SQLite · MySQL", "web", ["focus", "netrisk", "technotask"]], ["tauri", "Tauri · Rust", "web", ["pm"]], ["anime", "anime.js", "web", ["ciba", "focus", "unigen"]], ["three", "three.js", "web", ["ciba"]], ["cnn", "CNN · TensorFlow · Keras", "ai", ["pheme"]], ["opencv", "OpenCV · computer vision", "ai", ["pheme"]], ["anomaly", "Probabilistic anomaly detection", "ai", ["netrisk"]], ["nmap", "nmap · network scanning", "ai", ["netrisk"]], ["ci", "GitHub Actions CI/CD", "delivery", ["pm", "wreckbox", "focus"]], ["git", "Git · code review · Agile", "delivery", ["technotask"]]];
+export const SKILLS = [["playwright", "Playwright", "testing", ["pm", "unigen", "ciba"]], ["pytest", "pytest", "testing", ["unigen", "focus", "netrisk"]], ["phpunit", "PHPUnit", "testing", ["pm"]], ["vitest", "Vitest", "testing", ["ciba"]], ["ctest", "CTest", "testing", ["wreckbox", "dasvis"]], ["manual", "Manual & exploratory testing", "testing", ["zentrax", "unigen"]], ["jira", "JIRA bug reports", "testing", ["zentrax"]], ["android", "Android testing (ADB)", "testing", ["zentrax"]], ["regression", "Regression & smoke testing", "testing", ["zentrax", "wreckbox", "pm", "dasidm"]], ["cpp", "C++20", "systems", ["wreckbox", "dasvis"]], ["win32", "Win32 · Direct2D", "systems", ["wreckbox"]], ["d3d", "Direct3D 11 · HLSL", "systems", ["dasvis"]], ["audio", "WASAPI · low-latency audio", "systems", ["wreckbox"]], ["dsp", "FFT · DSP · beat tracking", "systems", ["wreckbox", "dasvis"]], ["windev", "SetupAPI · WLAN · WinRT", "systems", ["unigen"]], ["cmake", "CMake · vcpkg", "systems", ["wreckbox", "dasvis"]], ["js", "JavaScript · TypeScript", "web", ["pm", "ciba", "technotask"]], ["react", "Next.js · React", "web", ["ciba"]], ["php", "PHP · CodeIgniter", "web", ["technotask", "pm"]], ["python", "Python", "web", ["unigen", "focus", "khaata", "netrisk", "pheme"]], ["fastapi", "FastAPI · Flask", "web", ["focus", "khaata"]], ["postgres", "PostgreSQL · Supabase", "web", ["pm", "ciba"]], ["sqlite", "SQLite · MySQL", "web", ["focus", "netrisk", "technotask"]], ["tauri", "Tauri · Rust", "web", ["pm", "dasidm"]], ["anime", "anime.js", "web", ["ciba", "focus", "unigen"]], ["three", "three.js", "web", ["ciba"]], ["cnn", "CNN · TensorFlow · Keras", "ai", ["pheme"]], ["opencv", "OpenCV · computer vision", "ai", ["pheme"]], ["anomaly", "Probabilistic anomaly detection", "ai", ["netrisk"]], ["nmap", "nmap · network scanning", "ai", ["netrisk"]], ["ci", "GitHub Actions CI/CD", "delivery", ["pm", "wreckbox", "focus"]], ["git", "Git · code review · Agile", "delivery", ["technotask"]]];
 export const RELEASES = [{"id": "pm-0.2.1", "project": "pm", "tag": "desktop-v0.2.1", "date": "2026-10-05", "label": "Oct 5", "what": "Project Manager desktop app (Tauri), signed auto-updates, browser sign-in."}, {"id": "wb-0.1.0", "project": "wreckbox", "tag": "v0.1.0", "date": "2026-10-07", "label": "Oct 7", "what": "First build of the native C++ / Direct2D rewrite: library, BPM and key analysis, imports, player, visualizer."}, {"id": "wb-0.7.0", "project": "wreckbox", "tag": "v0.7.0", "date": "2026-10-09", "label": "Oct 9", "what": "Roughly half the memory after scrolling a big library (about 92 to 50 MB)."}, {"id": "wb-0.7.6", "project": "wreckbox", "tag": "v0.7.6", "date": "2026-10-15", "label": "Oct 15", "what": "A web player, and two new DasVis scenes: Journey and Score."}, {"id": "unigen-1.0.7", "project": "unigen", "tag": "v1.0.7", "date": "2026-10-18", "label": "Oct 18", "what": "Unigen Manager, one 33 MB .exe with no installer."}];
 // the 3D room (room.js) draws its screens and whiteboard from these
 export const TESTS = {"pm": 354, "unigen": 653, "focus": 46, "netrisk": 44, "ciba": 31, "khaata": 24};

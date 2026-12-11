@@ -222,5 +222,12 @@
     "caption": "Findings with why it matters and how to fix it (sample data)",
     "theme": "light",
     "source": "fresh"
+  },
+  {
+    "project": "DasIDM",
+    "file": "dasidm-main.webp",
+    "caption": "DasIDM on Windows showing the download queue and the selected file’s connections.",
+    "theme": "dark",
+    "source": "DasIDM README"
   }
 ]

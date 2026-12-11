@@ -3,7 +3,7 @@ from html import escape as h
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 
-OUT = r"C:\Users\Noisemaker\Desktop\level-1\apurvdas.github.io"
+OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SHOTS = os.path.join(OUT, "assets", "shots")
 caps = {s["file"]: s["caption"] for s in json.load(open(os.path.join(SHOTS, "shots.json"), encoding="utf8"))}
 

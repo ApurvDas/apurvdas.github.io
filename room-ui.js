@@ -3,7 +3,7 @@
 import { NAMES, ROLES } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const PROJECTS = ['wreckbox', 'dasvis', 'pm', 'unigen', 'netrisk', 'ciba', 'focus', 'khaata'];
+const PROJECTS = ['wreckbox', 'dasvis', 'pm', 'unigen', 'netrisk', 'ciba', 'focus', 'khaata', 'dasidm'];
 const SECTIONS = {
   numbers: ['By the numbers', ['.role-pick', '#hero-role', '#numbers']],
   releases: ['Shipping log', ['#releases']],

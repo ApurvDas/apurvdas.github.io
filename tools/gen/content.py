@@ -21,7 +21,7 @@ ROLES = {
         summary="MCA graduate (2026) who tests software for a living, writes native C++ for weak Windows PCs, builds full-stack web apps and has trained CNN image-search models. Pick a role above and the route re-orders to what matters for it.",
         blocks=["experience", "projects"],
         jobs=["zentrax", "pheme", "technotask"],
-        projects=["wreckbox", "pm", "dasvis", "unigen", "netrisk", "ciba", "focus", "khaata"],
+        projects=["wreckbox", "pm", "dasvis", "dasidm", "unigen", "netrisk", "ciba", "focus", "khaata"],
         groups=["testing", "systems", "web", "ai", "delivery"],
         panels=["memory", "tests", "paint", "cpu"],
         primary=[],
@@ -34,7 +34,7 @@ ROLES = {
         summary=f"I'm a QA tester and MCA graduate (2026). At Zentrax Solutions I test an intercity cab-sharing platform, its Android app, web admin panel and APIs: I write test cases, log bugs in JIRA with clear steps to reproduce, and retest fixes before each release. In my own projects I've written {TEST_FLOOR} automated tests, mostly with Playwright and pytest, run in CI on every change.",
         blocks=["experience", "projects"],
         jobs=["zentrax", "technotask", "pheme"],
-        projects=["pm", "unigen", "wreckbox", "dasvis", "focus", "netrisk", "ciba", "khaata"],
+        projects=["pm", "dasidm", "unigen", "wreckbox", "dasvis", "focus", "netrisk", "ciba", "khaata"],
         groups=["testing", "delivery", "systems", "web", "ai"],
         panels=["tests", "paint", "cpu", "memory"],
         primary=["zentrax"],
@@ -47,7 +47,7 @@ ROLES = {
         summary="Software engineer (MCA, 2026) who builds native software that stays fast on weak hardware. I rewrote a DJ-library app as a single native C++20 / Win32 / Direct2D executable (first paint in about 0.1 s, 0% idle CPU, about 43 MB of RAM) and built DasVis, a Direct3D 11 music visualizer that analyses each song's structure and runs at about 5% of one CPU core on GPUs back to feature level 10_0. I'm most at home where software meets devices: low-latency audio over WASAPI, GPU timing, Windows device and radio APIs, and network protocols implemented byte for byte. Everything I ship has tests and CI.",
         blocks=["projects", "experience"],
         jobs=["zentrax", "pheme", "technotask"],
-        projects=["wreckbox", "dasvis", "unigen", "pm", "netrisk", "focus", "ciba", "khaata"],
+        projects=["wreckbox", "dasvis", "dasidm", "unigen", "pm", "netrisk", "focus", "ciba", "khaata"],
         groups=["systems", "testing", "delivery", "web", "ai"],
         panels=["memory", "paint", "cpu", "tests"],
         primary=[],
@@ -60,7 +60,7 @@ ROLES = {
         summary="I'm a full-stack developer who has worked in PHP/CodeIgniter, JavaScript/TypeScript (Next.js, React) and Python (FastAPI, Flask). I built and deployed an offline-first project manager on Supabase/PostgreSQL with a Windows desktop app (Tauri), and a Next.js recipe platform with a signature motion system. I'm comfortable owning a feature end to end: data model, backend, UI, motion and tests.",
         blocks=["experience", "projects"],
         jobs=["technotask", "zentrax", "pheme"],
-        projects=["pm", "ciba", "focus", "khaata", "unigen", "wreckbox", "dasvis", "netrisk"],
+        projects=["pm", "ciba", "focus", "khaata", "dasidm", "unigen", "wreckbox", "dasvis", "netrisk"],
         groups=["web", "delivery", "testing", "systems", "ai"],
         panels=["tests", "memory", "paint", "cpu"],
         primary=["technotask"],
@@ -73,7 +73,7 @@ ROLES = {
         summary="I'm an MCA graduate. In an IBM-partnered internship I built an AI visual search engine for e-commerce: CNN feature extraction and image similarity, with TensorFlow/Keras and OpenCV. I also built NetRisk AI, a home-network risk assessment tool whose per-device anomaly model learns how often each port is open, running unattended on a 4 GB laptop. I write tested Python (pytest, mocks) and ship with CI.",
         blocks=["experience", "projects"],
         jobs=["pheme", "zentrax", "technotask"],
-        projects=["netrisk", "dasvis", "wreckbox", "unigen", "pm", "focus", "ciba", "khaata"],
+        projects=["netrisk", "dasvis", "wreckbox", "dasidm", "unigen", "pm", "focus", "ciba", "khaata"],
         groups=["ai", "web", "systems", "testing", "delivery"],
         panels=["tests", "cpu", "memory", "paint"],
         primary=["pheme"],
@@ -81,6 +81,7 @@ ROLES = {
 }
 
 NAMES = {
+    "dasidm": "DasIDM",
     "wreckbox": "WreckBox for Windows", "dasvis": "DasVis", "pm": "Project Manager", "focus": "Focus",
     "ciba": "Ciba Library", "khaata": "Khaata", "unigen": "Unigen Manager", "netrisk": "NetRisk AI",
     "smartthings": "SmartThings A/C", "zentrax": "Zentrax Solutions", "pheme": "Pheme Software",
@@ -93,6 +94,7 @@ SHORT = {"wreckbox": "WreckBox", "pm": "Project Manager", "unigen": "Unigen", "n
 
 # (from, to, why, quiet)  quiet = shown on hover/focus and in "Related", not drawn as a standing cable
 LINKS = [
+    ("pm", "dasidm", "Both Windows apps use Tauri to connect the desktop interface to Rust.", True),
     ("wreckbox", "dasvis", "DasVis was spun out of WreckBox's visualizer.", False),
     ("ciba", "focus", "Focus reuses Ciba's design tokens and motion.", False),
     ("pm", "rel:pm-0.2.1", "The Tauri desktop app shares the web UI. Release desktop-v0.2.1.", False),
@@ -114,7 +116,7 @@ SKILLS = [
     ("manual", "Manual & exploratory testing", "testing", ["zentrax", "unigen"]),
     ("jira", "JIRA bug reports", "testing", ["zentrax"]),
     ("android", "Android testing (ADB)", "testing", ["zentrax"]),
-    ("regression", "Regression & smoke testing", "testing", ["zentrax", "wreckbox", "pm"]),
+    ("regression", "Regression & smoke testing", "testing", ["zentrax", "wreckbox", "pm", "dasidm"]),
     ("cpp", "C++20", "systems", ["wreckbox", "dasvis"]),
     ("win32", "Win32 · Direct2D", "systems", ["wreckbox"]),
     ("d3d", "Direct3D 11 · HLSL", "systems", ["dasvis"]),
@@ -129,7 +131,7 @@ SKILLS = [
     ("fastapi", "FastAPI · Flask", "web", ["focus", "khaata"]),
     ("postgres", "PostgreSQL · Supabase", "web", ["pm", "ciba"]),
     ("sqlite", "SQLite · MySQL", "web", ["focus", "netrisk", "technotask"]),
-    ("tauri", "Tauri · Rust", "web", ["pm"]),
+    ("tauri", "Tauri · Rust", "web", ["pm", "dasidm"]),
     ("anime", "anime.js", "web", ["ciba", "focus", "unigen"]),
     ("three", "three.js", "web", ["ciba"]),
     ("cnn", "CNN · TensorFlow · Keras", "ai", ["pheme"]),
@@ -188,6 +190,22 @@ PANELS = {
 IMG = {}  # filled by build.py from the webp headers
 
 STATIONS = {
+ "dasidm": dict(
+    kind="Systems · Windows desktop", name="DasIDM",
+    lead="A Windows download manager for files, videos and torrents. Start a download in Firefox, pause it in DasIDM and pick up where you left off.",
+    tags=["Rust", "Tauri 2", "Svelte 5", "Firefox WebExtension"],
+    stats=[("32", "", "maximum connections per file", 0), ("2", "s", "between progress saves", 0)],
+    links=[("Download for Windows", "https://github.com/ApurvDas/dasidm/releases/latest"),
+           ("Firefox add-on", "https://addons.mozilla.org/firefox/addon/9c9e5ee628b94892b981/"),
+           ("Source on GitHub", "https://github.com/ApurvDas/dasidm")],
+    shots=["dasidm-main"],
+    case=dict(
+      problem="Long downloads can stall near the end or lose progress when a connection drops.",
+      limits="Firefox needs to hand off a download even when the desktop app is closed. Completed torrent files must be ready to open immediately.",
+      built=["Idle connections take over part of the largest remaining range.", "Pick individual files from a torrent or magnet link and watch their progress.", "The Firefox add-on waits for DasIDM to accept a download before releasing it."],
+      numbers=["Each file can use 1 to 32 connections. Progress is saved every 2 seconds."],
+      testing=["Verified that a Firefox download starts DasIDM from a fully closed state.", "Added regression coverage for repeated Firefox downloads and Windows file locks after torrent completion."]),
+ ),
  "wreckbox": dict(
     kind="Systems · Native C++", name="WreckBox for Windows",
     lead="A native C++ rewrite of the WreckBox DJ-library app, built for weak Windows PCs.",

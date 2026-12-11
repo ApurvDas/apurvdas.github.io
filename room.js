@@ -16,8 +16,8 @@ const MONO = '"Geist Mono", ui-monospace, Consolas, monospace', SANS = '"Geist",
 const ACC = { all: '#8fb4ff', qa: '#6fd3ac', systems: '#8fb4ff', web: '#f2a27b', ai: '#c4aaf2' };
 const CH_YAW = Math.PI + .45;   // the chair's resting turn about the vertical
 const DESK_Y = .75, CX = -.15;                    // desk top height, desk centre x
-const PROJECTS = ['wreckbox', 'dasvis', 'pm', 'unigen', 'netrisk', 'ciba', 'focus', 'khaata'];
-const BOX_LABEL = { wreckbox: 'WreckBox', dasvis: 'DasVis', pm: 'Project Mgr', unigen: 'Unigen', netrisk: 'NetRisk AI', ciba: 'Ciba', focus: 'Focus', khaata: 'Khaata' };
+const PROJECTS = ['wreckbox', 'dasvis', 'pm', 'unigen', 'netrisk', 'ciba', 'focus', 'khaata', 'dasidm'];
+const BOX_LABEL = { wreckbox: 'WreckBox', dasvis: 'DasVis', pm: 'Project Mgr', unigen: 'Unigen', netrisk: 'NetRisk AI', ciba: 'Ciba', focus: 'Focus', khaata: 'Khaata', dasidm: 'DasIDM' };
 export const PANEL_KEYS = ['numbers', 'releases', 'skills', 'experience', ...PROJECTS, 'cv', 'summit', 'rubik', 'mochi'];
 const LABELS = { numbers: 'By the numbers', releases: 'Shipping log', skills: 'Skills', experience: 'Experience', cv: 'Download CV', summit: 'Contact', rubik: 'Rubik’s cube', lamp: 'Desk lamp', chair: 'Gaming chair', mochi: 'Mochi', ...Object.fromEntries(PROJECTS.map(p => [p, NAMES[p]])) };
 
@@ -251,18 +251,19 @@ export async function createRoom({ canvas, hotLayer, role = 'all', theme = 'ligh
   { const mr = new THREE.Mesh(new THREE.CircleGeometry(.38, 40), std({ color: 0xcdbca0 })); mr.rotation.x = -Math.PI / 2; mr.position.set(MX, .004, MZ); scene.add(mr); }
   const mochiT = thing('mochi', [mochi.group], { x: MX, y: 0, z: MZ, fit: .85, dir: [.15, .7, 1] }); mochiT.calm = true; blob(MX, 0, MZ, .9, .9);
   const mochiReact = () => { mochi.react(camera.position); poke(); };
-  // rack against the right-hand wall, 8 boxes, one per project
+  // rack against the right-hand wall, one box per project
   const RK = { x: 2.1, z: -.62, sx: .55, sy: .56, sz: .55 }, SHELF = [1.192, 2.59];
   { const rk = inst('rack'); place(rk, { sx: RK.sx, sy: RK.sy, sz: RK.sz }); const g = new THREE.Group(); g.position.set(RK.x, 0, RK.z); g.add(rk); scene.add(g); blob(RK.x, 0, RK.z + .1, 1.9, 1.1); }
-  const BS = .5, bwid = .6 * BS;
+  const columns = Math.ceil(PROJECTS.length / SHELF.length);
+  const BS = 2 / columns, bwid = .6 * BS;
   PROJECTS.forEach((p, i) => {
-    const row = i < 4 ? 0 : 1, col = i % 4, black = (i + row) % 2 === 0, b = inst(black ? 'box-black' : 'box-gray');
+    const row = Math.floor(i / columns), col = i % columns, black = (i + row) % 2 === 0, b = inst(black ? 'box-black' : 'box-gray');
     fix(b, mat => { if (black) { mat.color.set(0x141619); mat.roughness = .5; } });
     place(b, { s: BS });
     const lab = canvasTex(512, 180, (c, w, h) => drawLabel(c, w, h, BOX_LABEL[p], black)); lab.redraw();
     const lw = .6 * .78, lp = new THREE.Mesh(new THREE.PlaneGeometry(lw, lw * 90 / 256), new THREE.MeshBasicMaterial({ map: lab.tex, transparent: true, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -3 }));
     lp.position.set(0, .2, .2 + .006); b.add(lp);   // the label is a child of the (scaled) box, so it is in the box's own units
-    thing(p, [b], { x: RK.x + (col - 1.5) * (bwid + .04), y: SHELF[row] * RK.sy + .006, z: RK.z + .09, fit: 3.4 });
+    thing(p, [b], { x: RK.x + (col - (Math.min(columns, PROJECTS.length - row * columns) - 1) / 2) * (bwid + .04), y: SHELF[row] * RK.sy + .006, z: RK.z + .09, fit: 3.4 });
   });
 
 
