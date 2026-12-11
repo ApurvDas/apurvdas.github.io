@@ -59,8 +59,15 @@ function flipRoute(R) {
   items.forEach(li => { const a = first.get(li), b = li.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top; if (dx || dy) li.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.23,1,.32,1)' }); });
 }
 function setHeroText(R, instant) {
+  $$('.cv-dl').forEach(link => {
+    link.hidden = R.cv === 'QA';
+    if (!link.hidden) {
+      link.href = `cv/Apurv-Das-CV-${R.cv}.pdf`;
+      link.textContent = `${R.label} CV (PDF)`;
+    }
+  });
   const box = $('#hero-role'), fade = [box, $('#role-tag'), $('#role-avail'), $('.hero-cta')],
-    put = () => { $('#role-tag').textContent = R.tagline; $('#role-avail').textContent = R.avail; $$('.cv-dl').forEach(a => a.href = `cv/Apurv-Das-CV-${R.cv}.pdf`); $('#role-headline').textContent = R.headline; const s = $('#role-summary'); s.textContent = ROOM ? R.summary.replace('the route re-orders to', 'the desk shows') /* the room has no route */ : R.summary; s.classList.remove('open'); const m = $('.more-s'); if (m) m.textContent = 'Read more'; };
+    put = () => { $('#role-tag').textContent = R.tagline; $('#role-avail').textContent = R.avail; $('#role-headline').textContent = R.headline; const s = $('#role-summary'); s.textContent = ROOM ? R.summary.replace('the route re-orders to', 'the desk shows') /* the room has no route */ : R.summary; s.classList.remove('open'); const m = $('.more-s'); if (m) m.textContent = 'Read more'; };
   if (instant || reduce) return put();
   fade.forEach(e => e.style.opacity = 0); setTimeout(() => { put(); fade.forEach(e => e.style.opacity = ''); }, 140);
 }

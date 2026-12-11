@@ -215,10 +215,14 @@ def route_li(i):
     n = SHORT.get(i, NAMES[i]); return f'<li data-id="{i}"><a href="#{i}" data-hl="{i}">{h(n)}</a></li>'
 
 
-def cv_href(r): return f"cv/Apurv-Das-CV-{ROLES[r]['cv']}.pdf"
-
-
-def cv_btn(): return f'<a class="btn cv-dl" href="{cv_href("all")}" download>Download CV<span aria-hidden="true"> ↓</span></a>'
+def cv_btn(primary=False):
+    versions = [("QA Tester", "QA-Tester"), ("AI-Assisted Developer", "AI-Assisted-Developer")]
+    links = []
+    for label, slug in versions:
+        style = "btn pri" if primary else "btn"
+        links.append(f'<a class="{style}" data-featured-cv href="cv/Apurv-Das-{slug}.pdf" download>{label} CV (PDF)<span aria-hidden="true"> ↓</span></a>')
+    links.append('<a class="btn cv-dl" hidden download></a>')
+    return "".join(links)
 
 
 def qa_samples_hero():
@@ -273,7 +277,7 @@ def build():
     html = (tpl.replace("{{ROLES_HERO}}", roles_btn("")).replace("{{ROLES_BAR}}", roles_btn(""))
             # no-JS has no role switch, so the static summary drops the "Pick a role" hint; main.js restores the full text
             .replace("{{HEADLINE}}", h(A["headline"])).replace("{{TAGLINE}}", h(A["tagline"])).replace("{{AVAIL}}", h(A["avail"]))
-            .replace("{{CV_BTN}}", cv_btn().replace("btn cv-dl", "btn pri cv-dl")).replace("{{QA_SAMPLES}}", qa_samples_hero()).replace("{{SUMMARY}}", h(A["summary"].split(" Pick a role")[0])).replace("{{ROUTE}}", route)
+            .replace("{{CV_BTN}}", cv_btn(primary=True)).replace("{{QA_SAMPLES}}", qa_samples_hero()).replace("{{SUMMARY}}", h(A["summary"].split(" Pick a role")[0])).replace("{{ROUTE}}", route)
             .replace("{{BLOCKS}}", blocks).replace("{{NUMBERS}}", numbers).replace("{{RELEASES}}", releases).replace("{{SKILLS}}", skills)
             .replace("{{SUMMIT}}", summit).replace("{{CREDITS}}", credits_html()).replace("{{MOMO_HERO}}", momo_btn("momo-3d", "▲ Veg momo", "momo-note-3d")))
     assert "{{" not in html, "unfilled template placeholder: " + html[html.index("{{"):html.index("{{") + 30]

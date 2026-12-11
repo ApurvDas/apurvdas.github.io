@@ -13,13 +13,12 @@ const SECTIONS = {
   credits: ['3D model credits', ['#credits']],
   ...Object.fromEntries(PROJECTS.map(p => [p, [NAMES[p], ['#' + p]]])),
 };
-const cvHref = r => `cv/Apurv-Das-CV-${ROLES[r].cv}.pdf`;
 const TITLES = { cv: 'Download CV', rubik: 'Rubik’s cube', mochi: 'Mochi' };
 const fmtT = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 export async function start({ role, theme }) {
   const root = document.documentElement, panel = $('#rm-panel'), body = $('#rm-body'), title = $('#rm-title'), toast = $('#rm-toast'), bar = $('#rm-bar'), load = $('#rm-load');
-  let pending = false, room = null, cur = null, tok = 0, closeT = 0, toastT = 0, curRole = role, cvNode = null, cubeNode = null, mochiNode = null, lastPin = null, tickI = 0;
+  let pending = false, room = null, cur = null, tok = 0, closeT = 0, toastT = 0, cvNode = null, cubeNode = null, mochiNode = null, lastPin = null, tickI = 0;
   const { createRoom, PANEL_KEYS } = await import('./room.js');
 
   const say = (msg, quiet) => { toast.setAttribute('aria-live', quiet ? 'off' : 'polite'); toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 2800); };
@@ -29,13 +28,14 @@ export async function start({ role, theme }) {
   function cvPanel() {
     if (cvNode) return cvNode;
     cvNode = document.createElement('div'); cvNode.className = 'rm-cv';
-    const others = [...new Set(Object.values(ROLES).map(r => r.cv))];
-    cvNode.innerHTML = `<p class="lead">The printer is warming up. Your CV for the <b class="rm-cv-role"></b> view is downloading now.</p>`
-      + `<p><a class="btn pri cv-dl" download href="${cvHref('all')}">Download it again<span aria-hidden="true"> ↓</span></a></p>`
-      + `<h3>Other versions</h3><ul class="rm-cvs">${others.map(c => `<li><a class="btn" download href="cv/Apurv-Das-CV-${c}.pdf">${c}<span aria-hidden="true"> ↓</span></a></li>`).join('')}</ul>`;
+    const choices = document.createElement('p');
+    choices.className = 'hero-cta';
+    for (const link of $$('.hero-cta [data-featured-cv]')) choices.appendChild(link.cloneNode(true));
+    cvNode.appendChild(choices);
+    const others = [...new Set(Object.values(ROLES).map(r => r.cv))].filter(c => c !== 'QA');
+    cvNode.insertAdjacentHTML('beforeend', `<h3>Other versions</h3><ul class="rm-cvs">${others.map(c => `<li><a class="btn" download href="cv/Apurv-Das-CV-${c}.pdf">${c} CV (PDF)</a></li>`).join('')}</ul>`);
     return cvNode;
   }
-  const syncCv = () => { if (!cvNode) return; $('.rm-cv-role', cvNode).textContent = ROLES[curRole].label; $$('.cv-dl', cvNode).forEach(a => a.href = cvHref(curRole)); };
 
   /* the Rubik's cube controls: buttons, move counter, timer, key hints and a live region for the "solved" announcement (inside the dialog, so it is heard) */
   const live = msg => { const l = $('.rc-live', cubeNode); if (!l) return; l.textContent = ''; setTimeout(() => { l.textContent = msg; }, 60); say(msg, true); };
@@ -72,7 +72,7 @@ export async function start({ role, theme }) {
   function restore() { if (!cur) return; cur.moved.forEach(({ node, ph }) => ph ? ph.replaceWith(node) : node.remove()); cur = null; }
   function fill(k, label) {
     restore(); const moved = [];
-    if (k === 'cv' || k === 'rubik' || k === 'mochi') { const n = { cv: cvPanel, rubik: rubikPanel, mochi: mochiPanel }[k](); body.appendChild(n); moved.push({ node: n }); if (k === 'cv') syncCv(); else if (k === 'rubik') showCube(room.rubik.info()); }
+    if (k === 'cv' || k === 'rubik' || k === 'mochi') { const n = { cv: cvPanel, rubik: rubikPanel, mochi: mochiPanel }[k](); body.appendChild(n); moved.push({ node: n }); if (k === 'rubik') showCube(room.rubik.info()); }
     else for (const sel of SECTIONS[k] ? SECTIONS[k][1] : [k]) {
       const node = typeof sel === 'string' ? $(sel) : sel; if (!node) continue;
       const ph = document.createComment('room:' + (node.id || sel)); node.replaceWith(ph); body.appendChild(node); moved.push({ node, ph });
@@ -90,7 +90,6 @@ export async function start({ role, theme }) {
   async function openKey(k, label) {
     if (cur && cur.key === k) return;
     const my = ++tok, pin = pinFor(k); if (pin) lastPin = pin;
-    if (k === 'cv') { const a = document.createElement('a'); a.href = cvHref(curRole); a.download = ''; document.body.appendChild(a); a.click(); a.remove(); }
     if (PANEL_KEYS.includes(k)) { pending = true; await room.flyTo(k); pending = false; }
     if (my !== tok) return; show(k, label);
   }
@@ -155,7 +154,7 @@ export async function start({ role, theme }) {
   const api = {
     room, close: origClose, openId, say,
     get isOpen() { return !panel.hidden; },
-    setRole(r) { curRole = r; room.setRole(r); syncCv(); },
+    setRole(r) { room.setRole(r); },
     setTheme(t) { room.setTheme(t); },
   };
   if (/[?&]debug/.test(location.search)) window.__rm = api;   // testing hook

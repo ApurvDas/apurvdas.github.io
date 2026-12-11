@@ -104,6 +104,7 @@ html.hero-roles .roles.mini { opacity: 0; pointer-events: none; }
 h1 { font-size: clamp(3rem, 7.4vw, 5.5rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; }
 .tag { margin-top: 1.2rem; max-width: 30ch; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.5; letter-spacing: -.005em; color: var(--muted); text-wrap: balance; }
 .avail { margin-top: .6rem; max-width: 34rem; text-wrap: balance; font: 500 .8125rem/1.45 var(--mono); color: var(--ink); }
+.cv-dl[hidden] { display: none; }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 1rem; transition: opacity .2s var(--out); }
 .tag, .avail { transition: opacity .2s var(--out); }
 .samples, .links .lab { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font: 500 .8125rem/1.4 var(--sans); }
